@@ -1,0 +1,50 @@
+# Elite Miles — Full Stack Bus Booking Website
+
+Frontend: HTML, CSS and JavaScript  
+Backend: Node.js + Express  
+Database: MongoDB Atlas
+
+## Requirements
+- Node.js 18 or newer
+- MongoDB Atlas account and a database user
+
+## 1. Configure MongoDB Atlas
+1. Create a free MongoDB Atlas cluster.
+2. In **Database Access**, create a database username and password.
+3. In **Network Access**, add your current IP address (for local testing).
+4. Open **Connect → Drivers**, choose Node.js, and copy the connection string.
+5. In this project folder, copy `.env.example` and rename the copy to `.env`.
+6. Open `.env` and replace the sample `MONGODB_URI` with your Atlas URI. URL-encode special characters in the password (for example `@` becomes `%40`). Keep the URI private; do not upload `.env` to GitHub.
+
+Example:
+`MONGODB_URI=mongodb+srv://myuser:mypassword@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority`
+`DB_NAME=elite_miles`
+
+## 2. Install and run
+Open Command Prompt or PowerShell in the folder containing `package.json`, then run:
+
+```bash
+npm install
+npm start
+```
+
+Open **http://localhost:3000** in your browser.
+
+## 3. Verify MongoDB connection
+Open **http://localhost:3000/api/health**. A successful response contains:
+`"ok": true` and `"database": "connected"`.
+
+## 4. Booking data
+When a passenger completes the booking form, the backend validates the details and stores the booking in the MongoDB Atlas database `elite_miles`, collection `bookings`. The Profile/Tickets page reads bookings from the backend. API endpoints:
+
+- `GET /api/health` — backend/database health
+- `GET /api/bookings` — list bookings
+- `GET /api/bookings?email=person@example.com` — filter by email
+- `POST /api/bookings` — save a booking
+- `DELETE /api/bookings/:bookingId` — delete a booking
+
+## Notes
+- Bus names, schedules, fares and seat availability are demonstration data.
+- No real payment is processed.
+- This is a college/demo project, not a production ticketing/payment platform.
+- Do not share your MongoDB password or `.env` file.
