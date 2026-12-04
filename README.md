@@ -4,6 +4,9 @@ Frontend: HTML, CSS and JavaScript
 Backend: Node.js + Express  
 Database: MongoDB Atlas
 
+![Uploading redbus2.png…]()
+
+
 ## Requirements
 - Node.js 18 or newer
 - MongoDB Atlas account and a database user
